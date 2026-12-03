@@ -1,0 +1,183 @@
+{
+  "version": "0.1-borrador",
+  "actualizado": "2026-12-03",
+  "aviso": "Información general sobre el tipo de medicamento. No sustituye la receta, el instructivo del fabricante ni la opinión del personal de salud.",
+  "estado_contenido": "BORRADOR: pendiente de revisión por personal de salud (médico o químico farmacéutico) antes de imprimir los QR.",
+  "contacto": { "telefono": "627 150 6078", "correo": "Medivi.Tag.equipo@gmail.com" },
+  "zonas": {
+    "calor": {
+      "nombre": "Zona 1 · Calor",
+      "significa": "El medicamento estuvo por encima de 10 °C. La barra se tiñe de rojo y no se reinicia.",
+      "no_hacer": "Intentar enfriarlo rápido (por ejemplo, en el congelador)."
+    },
+    "frio": {
+      "nombre": "Zona 2 · Frío",
+      "significa": "El medicamento estuvo por debajo de 0 °C (posible congelación). El contenido de la celda se separa o forma grumos.",
+      "no_hacer": "Intentar descongelarlo o probar si aún sirve."
+    },
+    "humedad": {
+      "nombre": "Zona 3 · Humedad",
+      "significa": "Se alcanzó el nivel de humedad de la tarjeta. Compare con la referencia impresa.",
+      "no_hacer": "Secar el envase y seguir usándolo sin consultar."
+    },
+    "varias": {
+      "nombre": "Dos o más zonas",
+      "significa": "Hubo más de una exposición.",
+      "no_hacer": "Quitar la etiqueta o poner otra encima."
+    }
+  },
+  "pasos_si_se_activa": [
+    "No use el medicamento y no lo deseche por su cuenta.",
+    "Sepárelo con una nota que diga «NO USAR hasta consultar» y manténgalo en el refrigerador (2 a 8 °C).",
+    "Anote fecha, hora, qué zona se activó y qué pudo pasar (apagón, traslado, falla del refrigerador).",
+    "Lleve el envase con la etiqueta puesta al médico, farmacia o centro de salud y muestre sus notas.",
+    "Si el personal de salud decide desecharlo, deseche también la etiqueta."
+  ],
+  "fichas": [
+    {
+      "id": "insulina-rapida",
+      "nombre": "Insulina de acción rápida",
+      "ejemplos": "Insulina humana regular; análogos rápidos (lispro, aspart, glulisina)",
+      "grupo": "Insulinas",
+      "rango": { "min": 2, "max": 8, "unidad": "°C" },
+      "cuidados": [
+        "Sin abrir: guárdela en el refrigerador entre 2 y 8 °C, en la caja original y lejos de la luz.",
+        "No la congele ni la coloque junto al congelador o en la pared del fondo del refrigerador.",
+        "Ya en uso: muchas presentaciones pueden quedarse a temperatura ambiente (hasta 25–30 °C) por un tiempo limitado, normalmente 28 días. Revise el instructivo de su marca.",
+        "No la deje al sol, dentro del coche ni cerca de la estufa.",
+        "Antes de usarla, revise que se vea transparente, sin grumos ni partículas."
+      ],
+      "nota_zonas": "Si la insulina se congeló (Zona 2), no se debe usar aunque se descongele. Consulte siempre al personal de salud.",
+      "actualizado": "2026-12-03",
+      "supuestos": ["Días a temperatura ambiente tomados como valor típico; cambian según la marca."]
+    },
+    {
+      "id": "insulina-nph",
+      "nombre": "Insulina de acción intermedia (NPH)",
+      "ejemplos": "Insulina humana NPH; mezclas premezcladas 70/30",
+      "grupo": "Insulinas",
+      "rango": { "min": 2, "max": 8, "unidad": "°C" },
+      "cuidados": [
+        "Sin abrir: guárdela en el refrigerador entre 2 y 8 °C, en la caja original y lejos de la luz.",
+        "No la congele.",
+        "Ya en uso: muchas presentaciones duran a temperatura ambiente (hasta 25–30 °C) entre 14 y 42 días según la marca y si es frasco o pluma. Revise el instructivo.",
+        "Es turbia: hágala rodar suavemente entre las manos antes de usarla; no la agite con fuerza.",
+        "Si después de mezclarla tiene grumos, cristales o se pega a las paredes, no la use y consulte."
+      ],
+      "nota_zonas": "Si la insulina se congeló (Zona 2), no se debe usar aunque se descongele. Consulte siempre al personal de salud.",
+      "actualizado": "2026-12-03",
+      "supuestos": ["Rango de días en uso amplio a propósito; varía mucho entre presentaciones."]
+    },
+    {
+      "id": "insulina-prolongada",
+      "nombre": "Insulina de acción prolongada (basal)",
+      "ejemplos": "Glargina, detemir, degludec",
+      "grupo": "Insulinas",
+      "rango": { "min": 2, "max": 8, "unidad": "°C" },
+      "cuidados": [
+        "Sin abrir: guárdela en el refrigerador entre 2 y 8 °C, en la caja original y lejos de la luz.",
+        "No la congele.",
+        "Ya en uso: puede quedarse a temperatura ambiente un tiempo limitado que depende del producto (por ejemplo, 28, 42 o 56 días). Revise el instructivo de su marca.",
+        "No la deje al sol, en el coche ni cerca de fuentes de calor.",
+        "Debe verse transparente. Si está turbia o con partículas, no la use y consulte."
+      ],
+      "nota_zonas": "Si la insulina se congeló (Zona 2), no se debe usar aunque se descongele. Consulte siempre al personal de salud.",
+      "actualizado": "2026-12-03",
+      "supuestos": ["Ejemplos de días en uso tomados de tablas de almacenamiento de insulinas; confirmar por marca."]
+    },
+    {
+      "id": "vacuna-influenza",
+      "nombre": "Vacuna contra la influenza",
+      "ejemplos": "Vacuna inactivada estacional (jeringa prellenada o frasco)",
+      "grupo": "Vacunas",
+      "rango": { "min": 2, "max": 8, "unidad": "°C" },
+      "cuidados": [
+        "Guárdela en el refrigerador entre 2 y 8 °C, en su caja y protegida de la luz.",
+        "No la congele. Una vacuna congelada pierde su efecto y no se debe aplicar.",
+        "Normalmente la aplica personal de salud. Si la transporta, use una hielera con control de temperatura, sin contacto directo con hielo.",
+        "Cada temporada cambia la vacuna: respete la fecha de caducidad."
+      ],
+      "nota_zonas": "Si se activa la Zona 1 o la Zona 2, no la aplique. Llévela al centro de salud.",
+      "actualizado": "2026-12-03",
+      "supuestos": []
+    },
+    {
+      "id": "vacuna-hepatitis-b",
+      "nombre": "Vacuna contra la hepatitis B",
+      "ejemplos": "Vacuna recombinante (frasco o jeringa)",
+      "grupo": "Vacunas",
+      "rango": { "min": 2, "max": 8, "unidad": "°C" },
+      "cuidados": [
+        "Guárdela en el refrigerador entre 2 y 8 °C, en su caja.",
+        "No la congele: es muy sensible a la congelación.",
+        "No la coloque junto al congelador ni en contacto con paquetes de hielo.",
+        "La aplica personal de salud."
+      ],
+      "nota_zonas": "La Zona 2 (Frío) es muy importante en esta vacuna: si se activó, no la aplique y consulte.",
+      "actualizado": "2026-12-03",
+      "supuestos": []
+    },
+    {
+      "id": "vacuna-td",
+      "nombre": "Vacuna tétanos y difteria (Td / Tdpa)",
+      "ejemplos": "Toxoides tetánico y diftérico, con o sin tos ferina acelular",
+      "grupo": "Vacunas",
+      "rango": { "min": 2, "max": 8, "unidad": "°C" },
+      "cuidados": [
+        "Guárdela en el refrigerador entre 2 y 8 °C, en su caja.",
+        "No la congele: las vacunas con adyuvante de aluminio se dañan al congelarse.",
+        "Agítela bien antes de aplicarla (lo hace el personal de salud).",
+        "La aplica personal de salud."
+      ],
+      "nota_zonas": "Si se activó la Zona 2 (Frío), no la aplique y consulte.",
+      "actualizado": "2026-12-03",
+      "supuestos": []
+    },
+    {
+      "id": "vacuna-srp",
+      "nombre": "Vacuna triple viral (SRP: sarampión, rubéola, parotiditis)",
+      "ejemplos": "Vacuna de virus vivos atenuados, liofilizada con diluyente",
+      "grupo": "Vacunas",
+      "rango": { "min": 2, "max": 8, "unidad": "°C" },
+      "cuidados": [
+        "Guárdela en el refrigerador entre 2 y 8 °C y protéjala de la luz.",
+        "Es muy sensible al calor y a la luz.",
+        "Una vez preparada (reconstituida) se usa en pocas horas; el tiempo exacto lo indica el fabricante.",
+        "La prepara y aplica personal de salud."
+      ],
+      "nota_zonas": "La Zona 1 (Calor) es la más importante en esta vacuna. Algunas presentaciones permiten congelación según el fabricante, así que una Zona 2 activada debe consultarse antes de desecharla.",
+      "actualizado": "2026-12-03",
+      "supuestos": ["Algunas marcas de SRP se pueden congelar; la Zona 2 podría dar una falsa alarma. Confirmar con el instructivo."]
+    },
+    {
+      "id": "vacuna-neumococo",
+      "nombre": "Vacuna contra el neumococo",
+      "ejemplos": "Vacunas conjugadas o polisacáridas (jeringa prellenada)",
+      "grupo": "Vacunas",
+      "rango": { "min": 2, "max": 8, "unidad": "°C" },
+      "cuidados": [
+        "Guárdela en el refrigerador entre 2 y 8 °C, en su caja.",
+        "No la congele.",
+        "La aplica personal de salud."
+      ],
+      "nota_zonas": "Si se activa la Zona 1 o la Zona 2, no la aplique y consulte.",
+      "actualizado": "2026-12-03",
+      "supuestos": []
+    },
+    {
+      "id": "vacuna-vph",
+      "nombre": "Vacuna contra el virus del papiloma humano (VPH)",
+      "ejemplos": "Vacuna recombinante (frasco o jeringa)",
+      "grupo": "Vacunas",
+      "rango": { "min": 2, "max": 8, "unidad": "°C" },
+      "cuidados": [
+        "Guárdela en el refrigerador entre 2 y 8 °C, en su caja y protegida de la luz.",
+        "No la congele.",
+        "La aplica personal de salud."
+      ],
+      "nota_zonas": "Si se activa la Zona 1 o la Zona 2, no la aplique y consulte.",
+      "actualizado": "2026-12-03",
+      "supuestos": []
+    }
+  ]
+}
