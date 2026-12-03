@@ -4,69 +4,102 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ficha MediviTag</title>
-<meta name="description" content="Ficha digital de conservación del medicamento (2 a 8 °C).">
+<meta name="description" content="Ficha digital del medicamento: conservación de 2 a 8 °C, uso y qué hacer si se activa la etiqueta MediviTag.">
+<meta name="theme-color" content="#0b6e8a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e8a'/%3E%3Cpath d='M18 46V18h7l7 14 7-14h7v28h-6V29l-6 12h-4l-6-12v17z' fill='white'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#f6f8fa; --card:#ffffff; --text:#1b2430; --muted:#5b6675; --line:#dde3ea;
-  --brand:#0b6e8a; --brand-soft:#e3f2f6; --ok:#1d7a46; --ok-soft:#e5f4ec;
-  --alert:#b3261e; --alert-soft:#fbe9e7; --warn:#8a5a00; --warn-soft:#fff4d6;
+  --bg:#f4f7f9; --card:#ffffff; --text:#1b2430; --muted:#566170; --line:#dbe2e9;
+  --brand:#0b6e8a; --brand-soft:#e2f1f5; --ok:#17703f; --ok-soft:#e4f3ea;
+  --alert:#b3261e; --alert-soft:#fbe9e7; --warn:#7a5000; --warn-soft:#fff3d1;
+  --radius:14px;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#0f141a; --card:#171e26; --text:#e6ebf0; --muted:#9aa6b4; --line:#2a3440;
-    --brand:#4fb7d4; --brand-soft:#123039; --ok:#5fcf8f; --ok-soft:#14301f;
-    --alert:#ff8a80; --alert-soft:#3a1714; --warn:#f3c25b; --warn-soft:#362a0c;
+    --bg:#0f141a; --card:#171e26; --text:#e6ebf0; --muted:#a3aebb; --line:#2a3440;
+    --brand:#5cc0dc; --brand-soft:#123039; --ok:#6fd89b; --ok-soft:#14301f;
+    --alert:#ff8f85; --alert-soft:#3a1714; --warn:#f3c25b; --warn-soft:#362a0c;
   }
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--text);
-  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.wrap{max-width:640px;margin:0 auto;padding:16px 16px 48px}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
-.logo{font-weight:800;letter-spacing:.2px;color:var(--brand);text-decoration:none;font-size:18px}
-.chip{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-weight:600}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
-h1{font-size:24px;line-height:1.25;margin:4px 0 6px}
-h2{font-size:17px;margin:0 0 10px}
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--brand)}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 40px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--brand);text-decoration:none;font-size:18px;min-height:44px}
+.logo svg{width:28px;height:28px}
+.top-link{font-size:14px;font-weight:600;text-decoration:none;padding:10px 12px;border-radius:999px;background:var(--brand-soft);min-height:44px;display:inline-flex;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:12px}
+h1{font-size:25px;line-height:1.2;margin:2px 0 6px}
+h2{font-size:18px;margin:0 0 10px;line-height:1.3}
+p{margin:0 0 8px}
 .muted{color:var(--muted);font-size:14px}
-.range{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--ok-soft);color:var(--ok)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--brand)}
+.range{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--ok-soft);color:var(--ok)}
 .range b{font-size:26px;line-height:1;white-space:nowrap}
-ul,ol{margin:0;padding-left:20px}
-li{margin:6px 0}
-.alert{background:var(--alert-soft);border-color:transparent}
-.alert h2{color:var(--alert)}
-.stop{font-weight:700;color:var(--alert);margin:0 0 10px}
-.zona{border-top:1px solid var(--line);padding:10px 0}
-.zona:first-of-type{border-top:0}
-.zona strong{display:block}
-.zona .no{color:var(--muted);font-size:14px}
-.note{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
-.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .meta div{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
 .meta small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
 .meta b{font-size:17px}
+.check{border:2px solid var(--brand);background:var(--brand-soft)}
+.check h2{margin-bottom:6px}
+.check .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btn{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:10px 12px;border-radius:12px;text-decoration:none;font-weight:700;line-height:1.25}
+.btn span{font-weight:400;font-size:13px}
+.btn.no{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.btn.si{background:var(--alert-soft);color:var(--alert);border:1px solid var(--alert)}
+nav.jump{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -16px 12px;padding:8px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+nav.jump::-webkit-scrollbar{display:none}
+nav.jump a{flex:0 0 auto;font-size:14px;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);min-height:36px;display:inline-flex;align-items:center}
+ul,ol{margin:0;padding-left:22px}
+li{margin:6px 0}
 .no-list li::marker{color:var(--alert)}
-.draft{background:var(--warn-soft);color:var(--warn);border:1px dashed var(--warn);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:14px}
-.list a{display:block;padding:12px 0;border-top:1px solid var(--line);color:var(--text);text-decoration:none}
+.alert{background:var(--alert-soft);border-color:var(--alert)}
+.alert h2,.stop{color:var(--alert)}
+.stop{font-weight:800;margin:0 0 10px;font-size:18px}
+.note{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:12px}
+.urgent{border-left:4px solid var(--alert)}
+.urgent .tel{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:8px 14px;border-radius:999px;background:var(--alert);color:#fff;font-weight:700;text-decoration:none}
+@media (prefers-color-scheme: dark){.urgent .tel{color:#1b0605}}
+.zona{border-top:1px solid var(--line);padding:10px 0}
+.zona:first-of-type{border-top:0;padding-top:0}
+.zona strong{display:block}
+.zona .no{color:var(--muted);font-size:14px}
+.draft{background:var(--warn-soft);color:var(--warn);border:1px dashed var(--warn);border-radius:10px;padding:8px 12px;font-size:14px;margin-bottom:12px}
+.list a{display:block;padding:12px 0;border-top:1px solid var(--line);color:var(--text);text-decoration:none;min-height:44px}
 .list a:first-child{border-top:0}
-.list a span{display:block;color:var(--muted);font-size:13px}
-footer{font-size:13px;color:var(--muted);text-align:center;margin-top:24px}
-footer a{color:var(--brand)}
+.list a span{display:block;color:var(--muted);font-size:14px}
+.src li{font-size:14px}
+footer{font-size:14px;color:var(--muted);text-align:center;margin-top:20px;line-height:1.8}
+footer a{display:inline-block;padding:6px 4px;min-height:32px}
+@media print{
+  nav.jump,.check .btns,header .top-link,footer a[href^="mailto"]{display:none}
+  body{background:#fff;color:#000}
+  .card{break-inside:avoid;border-color:#999}
+  a{color:#000;text-decoration:none}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="logo" href="./">MediviTag</a>
-    <span class="chip">Ficha digital</span>
+    <a class="logo" href="https://dereckmisa2-alt.github.io/medivitag/" aria-label="MediviTag, página principal">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="currentColor"/><path d="M18 46V18h7l7 14 7-14h7v28h-6V29l-6 12h-4l-6-12v17z" fill="#fff"/></svg>MediviTag</a>
+    <a class="top-link" href="./">Todas las fichas</a>
   </header>
   <main id="app"><p class="muted">Cargando ficha…</p></main>
-  <footer id="foot"></footer>
+  <noscript><div class="card"><h2>Active JavaScript para ver la ficha</h2><p>Mientras tanto: conserve el medicamento entre 2 y 8 °C. Si alguna zona de la etiqueta está activada, no lo use y consulte al médico, la farmacia o el centro de salud. Equipo MediviTag: 627 150 6078.</p></div></noscript>
+  <footer id="foot">
+    <a href="https://dereckmisa2-alt.github.io/medivitag/">Página principal</a> ·
+    <a href="https://dereckmisa2-alt.github.io/medivitag/manual-medivitag.pdf">Manual de usuario (PDF)</a><br>
+    Equipo MediviTag · <a href="tel:+526271506078">627 150 6078</a> · <a href="mailto:Medivi.Tag.equipo@gmail.com">Medivi.Tag.equipo@gmail.com</a>
+  </footer>
 </div>
 <script>
 (function(){
-  var app = document.getElementById('app');
-  var foot = document.getElementById('foot');
+  var app=document.getElementById('app');
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function li(arr){return (arr||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');}
   function fecha(iso){
@@ -76,9 +109,10 @@ footer a{color:var(--brand)}
   }
   function getId(){
     var q=new URLSearchParams(location.search).get('m');
-    if(q) return q;
-    var h=location.hash.replace(/^#\/?/,''); return h||null;
+    if(q) return q.trim().toLowerCase();
+    var h=location.hash.replace(/^#\/?/,''); return /^(insulina|vacuna)-/.test(h)?h:null;
   }
+  function sec(id,title,body,cls){return '<section class="card'+(cls?' '+cls:'')+'" id="'+id+'"><h2>'+title+'</h2>'+body+'</section>';}
   function zonas(d){
     var z=d.zonas||{}, out='';
     ['calor','frio','humedad','varias'].forEach(function(k){
@@ -88,51 +122,71 @@ footer a{color:var(--brand)}
     });
     return out;
   }
+  function alarma(d,f){
+    var a=(d.alarma_por_grupo||{})[f.grupo]; if(!a) return '';
+    var body='';
+    if(a.normal&&a.normal.length) body+='<ul>'+li(a.normal)+'</ul>';
+    body+='<ul class="no-list">'+li(a.urgente)+'</ul><a class="tel" href="tel:911">Llamar al 911</a>';
+    return sec('alarma',esc(a.titulo),body,'urgent');
+  }
+  function fuentes(d){
+    if(!d.fuentes) return '';
+    return sec('fuentes','Fuentes','<ul class="src">'+d.fuentes.map(function(s){
+      return '<li>'+(s.url?'<a href="'+esc(s.url)+'" rel="noopener">'+esc(s.nombre)+'</a>':esc(s.nombre))+'</li>';}).join('')+'</ul>');
+  }
   function renderFicha(d,f){
     document.title=f.nombre+' · MediviTag';
-    var html='';
-    if(d.estado_contenido) html+='<div class="draft">'+esc(d.estado_contenido)+'</div>';
-    html+='<section class="card"><div class="muted">'+esc(f.grupo)+'</div>'+
-      '<h1>'+esc(f.nombre)+'</h1>'+
-      (f.ejemplos?'<div class="muted">'+esc(f.ejemplos)+'</div>':'')+
-      '<div class="range"><b>'+esc(f.rango.min)+' a '+esc(f.rango.max)+' '+esc(f.rango.unidad)+'</b>'+
-      '<span>Rango de conservación en refrigerador</span></div>'+
+    var h='';
+    if(d.estado_contenido) h+='<div class="draft">'+esc(d.estado_contenido)+'</div>';
+    h+='<section class="card"><div class="eyebrow">'+esc(f.grupo)+'</div>'+
+      '<h1>'+esc(f.nombre)+'</h1>'+(f.ejemplos?'<div class="muted">'+esc(f.ejemplos)+'</div>':'')+
+      '<div class="range"><b>'+esc(f.rango.min)+' a '+esc(f.rango.max)+' '+esc(f.rango.unidad)+'</b><span>Consérvelo en el refrigerador</span></div>'+
       '<div class="meta"><div><small>Lote</small><b>'+esc(f.lote||'—')+'</b></div><div><small>Caducidad</small><b>'+esc(f.caducidad||'—')+'</b></div></div></section>';
-    if(f.uso) html+='<section class="card"><h2>Para qué sirve</h2><p style="margin:0">'+esc(f.uso)+'</p></section>';
-    if(f.a_quien) html+='<section class="card"><h2>A quién se aplica</h2><ul>'+li(f.a_quien)+'</ul></section>';
-    if(f.no_aplicar) html+='<section class="card"><h2>A quién no se debe aplicar</h2><ul class="no-list">'+li(f.no_aplicar)+'</ul></section>';
-    if(f.cuando) html+='<section class="card"><h2>Cuándo y en qué casos</h2><ul>'+li(f.cuando)+'</ul><p class="muted" style="margin:10px 0 0">La decisión final de aplicar o no la toma el personal de salud.</p></section>';
-    html+='<section class="card"><h2>Cuidados</h2><ul>'+li(f.cuidados)+'</ul></section>';
-    html+='<section class="card alert"><h2>Si se activa una zona de la etiqueta</h2>'+
-      '<p class="stop">ALTO: no lo use todavía.</p><ol>'+li(d.pasos_si_se_activa)+'</ol>'+
-      (f.nota_zonas?'<div class="note">'+esc(f.nota_zonas)+'</div>':'')+'</section>';
-    html+='<section class="card"><h2>Qué significa cada zona</h2>'+zonas(d)+'</section>';
-    html+='<p class="muted">Ficha actualizada el '+fecha(f.actualizado||d.actualizado)+'. '+esc(d.aviso)+'</p>';
-    app.innerHTML=html;
+    h+='<section class="card check" data-revisar><h2>Revise su etiqueta MediviTag</h2>'+
+      '<p>¿Cambió alguna zona? (barra roja, grumos o tarjeta de humedad de otro color)</p>'+
+      '<div class="btns"><a class="btn no" href="#cuidados">No, todo normal<span>Ver cuidados</span></a>'+
+      '<a class="btn si" href="#si-activa">Sí cambió<span>Qué hacer ahora</span></a></div></section>';
+    h+='<nav class="jump" aria-label="Secciones de la ficha"><a href="#uso">Para qué sirve</a><a href="#a-quien">A quién sí</a><a href="#no-aplicar">A quién no</a><a href="#cuando">Cuándo</a><a href="#cuidados">Cuidados</a><a href="#si-activa">Si se activa</a><a href="#zonas">Zonas</a>'+((d.alarma_por_grupo||{})[f.grupo]?'<a href="#alarma">Alarma</a>':'')+'</nav>';
+    if(f.uso) h+=sec('uso','Para qué sirve','<p>'+esc(f.uso)+'</p>');
+    if(f.a_quien) h+=sec('a-quien','A quién se aplica','<ul>'+li(f.a_quien)+'</ul>');
+    if(f.no_aplicar) h+=sec('no-aplicar','A quién no se debe aplicar','<ul class="no-list">'+li(f.no_aplicar)+'</ul>');
+    if(f.cuando) h+=sec('cuando','Cuándo y en qué casos','<ul>'+li(f.cuando)+'</ul><p class="muted" style="margin:10px 0 0">La decisión final de aplicar o no la toma el personal de salud.</p>');
+    h+=sec('cuidados','Cuidados y conservación','<ul>'+li(f.cuidados)+'</ul>');
+    h+=sec('si-activa','Si se activa una zona de la etiqueta','<p class="stop">ALTO: no lo use todavía.</p><ol>'+li(d.pasos_si_se_activa)+'</ol>'+
+      (f.nota_zonas?'<div class="note">'+esc(f.nota_zonas)+'</div>':''),'alert');
+    h+=sec('zonas','Qué significa cada zona',zonas(d));
+    h+=alarma(d,f);
+    h+=fuentes(d);
+    h+='<p class="muted">Ficha actualizada el '+fecha(f.actualizado||d.actualizado)+'. '+esc(d.aviso)+'</p>';
+    app.innerHTML=h;
+    if(location.hash){var t=document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView();}
   }
   function renderLista(d,msg){
+    document.title='Fichas de medicamentos · MediviTag';
     var grupos={};
     d.fichas.forEach(function(f){(grupos[f.grupo]=grupos[f.grupo]||[]).push(f);});
-    var html=msg?'<div class="draft">'+esc(msg)+'</div>':'';
-    html+='<section class="card"><h1>Fichas de medicamentos</h1><p class="muted">Elija el tipo de medicamento. Cada etiqueta MediviTag abre directamente su ficha con el código QR.</p></section>';
+    var h=msg?'<div class="draft">'+esc(msg)+'</div>':'';
+    if(d.estado_contenido) h+='<div class="draft">'+esc(d.estado_contenido)+'</div>';
+    h+='<section class="card"><h1>Fichas de medicamentos</h1><p class="muted">Elija el tipo de medicamento. Cada etiqueta MediviTag abre directamente su ficha con el código QR.</p></section>';
     Object.keys(grupos).forEach(function(g){
-      html+='<section class="card"><h2>'+esc(g)+'</h2><div class="list">'+
+      h+='<section class="card"><h2>'+esc(g)+'</h2><div class="list">'+
         grupos[g].map(function(f){return '<a href="?m='+encodeURIComponent(f.id)+'">'+esc(f.nombre)+'<span>'+esc(f.ejemplos||'')+'</span></a>';}).join('')+
         '</div></section>';
     });
-    app.innerHTML=html;
+    h+=fuentes(d);
+    app.innerHTML=h;
   }
   fetch('fichas.json',{cache:'no-cache'}).then(function(r){if(!r.ok) throw new Error(r.status);return r.json();})
   .then(function(d){
-    var c=d.contacto||{};
-    foot.innerHTML='Equipo MediviTag · Tel. '+esc(c.telefono)+' · <a href="mailto:'+esc(c.correo)+'">'+esc(c.correo)+'</a>';
     var id=getId();
     if(!id) return renderLista(d);
     var f=d.fichas.filter(function(x){return x.id===id;})[0];
     if(f) renderFicha(d,f); else renderLista(d,'No encontramos la ficha «'+id+'». Elija su medicamento de la lista.');
   })
   .catch(function(){
-    app.innerHTML='<section class="card"><h2>No se pudo cargar la ficha</h2><p>Revise su conexión a internet e intente de nuevo. Si el problema sigue, avise al equipo MediviTag.</p><p class="muted">Mientras tanto: conserve el medicamento entre 2 y 8 °C. Si alguna zona de la etiqueta está activada, no lo use y consulte al médico, la farmacia o el centro de salud.</p></section>';
+    app.innerHTML='<section class="card alert"><h2>No se pudo cargar la ficha</h2><p>Revise su conexión a internet e intente de nuevo.</p>'+
+      '<p><strong>Mientras tanto:</strong> conserve el medicamento entre 2 y 8 °C. Si alguna zona de la etiqueta está activada, no lo use ni lo deseche; consulte al médico, la farmacia o el centro de salud.</p>'+
+      '<p>Si el problema sigue, avise al equipo MediviTag: 627 150 6078.</p></section>';
   });
 })();
 </script>

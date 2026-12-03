@@ -1,5 +1,5 @@
 {
-  "version": "0.2-borrador",
+  "version": "0.3-borrador",
   "actualizado": "2026-12-03",
   "aviso": "Información general sobre el tipo de medicamento. No sustituye la receta, el instructivo del fabricante ni la opinión del personal de salud.",
   "estado_contenido": "BORRADOR: pendiente de revisión por personal de salud (médico o químico farmacéutico) antes de imprimir los QR.",
@@ -394,6 +394,53 @@
       "supuestos": [
         "Lote y caducidad son valores de ejemplo hasta tener producto real."
       ]
+    }
+  ],
+  "enlaces": {
+    "inicio": "https://dereckmisa2-alt.github.io/medivitag/",
+    "manual": "https://dereckmisa2-alt.github.io/medivitag/manual-medivitag.pdf"
+  },
+  "alarma_por_grupo": {
+    "Insulinas": {
+      "titulo": "Señales de alarma con la insulina",
+      "normal": [],
+      "urgente": [
+        "Azúcar baja (hipoglucemia): temblor, sudor frío, hambre, mareo, latidos rápidos o confusión. Si la persona puede tragar, dele 15 g de azúcar rápida (medio vaso de jugo o refresco normal, o 3 a 4 cucharaditas de azúcar en agua) y mida de nuevo a los 15 minutos.",
+        "Si pierde el conocimiento, convulsiona o no puede tragar: llame al 911 y no le dé nada por la boca.",
+        "Azúcar muy alta con vómito, respiración rápida, aliento afrutado o mucho sueño: acuda a urgencias."
+      ]
+    },
+    "Vacunas": {
+      "titulo": "Después de vacunarse",
+      "normal": [
+        "Es normal: dolor, enrojecimiento o hinchazón donde se aplicó, fiebre baja o malestar durante 1 o 2 días.",
+        "Se recomienda esperar 15 minutos en el lugar de vacunación antes de irse."
+      ],
+      "urgente": [
+        "Llame al 911 o acuda a urgencias si hay dificultad para respirar, hinchazón de cara o garganta, ronchas en todo el cuerpo, desmayo o convulsiones."
+      ]
+    }
+  },
+  "fuentes": [
+    {
+      "nombre": "Manual de usuario MediviTag, versión 1.0",
+      "url": "https://dereckmisa2-alt.github.io/medivitag/manual-medivitag.pdf"
+    },
+    {
+      "nombre": "CDC: almacenamiento y manejo de vacunas",
+      "url": "https://www.cdc.gov/vaccines/hcp/imz-best-practices/storage-handling-immunobiologics.html"
+    },
+    {
+      "nombre": "FDA: almacenamiento de insulina en emergencias",
+      "url": "https://www.fda.gov/drugs/emergencypreparedness/ucm085213.htm"
+    },
+    {
+      "nombre": "Secretaría de Salud de México: Cartilla Nacional de Vacunación (esquema vigente)",
+      "url": ""
+    },
+    {
+      "nombre": "Instructivo del fabricante de cada producto",
+      "url": ""
     }
   ]
 }
