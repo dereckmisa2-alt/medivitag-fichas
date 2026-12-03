@@ -41,6 +41,11 @@ li{margin:6px 0}
 .zona strong{display:block}
 .zona .no{color:var(--muted);font-size:14px}
 .note{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.meta div{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.meta small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.meta b{font-size:17px}
+.no-list li::marker{color:var(--alert)}
 .draft{background:var(--warn-soft);color:var(--warn);border:1px dashed var(--warn);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:14px}
 .list a{display:block;padding:12px 0;border-top:1px solid var(--line);color:var(--text);text-decoration:none}
 .list a:first-child{border-top:0}
@@ -91,7 +96,12 @@ footer a{color:var(--brand)}
       '<h1>'+esc(f.nombre)+'</h1>'+
       (f.ejemplos?'<div class="muted">'+esc(f.ejemplos)+'</div>':'')+
       '<div class="range"><b>'+esc(f.rango.min)+' a '+esc(f.rango.max)+' '+esc(f.rango.unidad)+'</b>'+
-      '<span>Rango de conservación en refrigerador</span></div></section>';
+      '<span>Rango de conservación en refrigerador</span></div>'+
+      '<div class="meta"><div><small>Lote</small><b>'+esc(f.lote||'—')+'</b></div><div><small>Caducidad</small><b>'+esc(f.caducidad||'—')+'</b></div></div></section>';
+    if(f.uso) html+='<section class="card"><h2>Para qué sirve</h2><p style="margin:0">'+esc(f.uso)+'</p></section>';
+    if(f.a_quien) html+='<section class="card"><h2>A quién se aplica</h2><ul>'+li(f.a_quien)+'</ul></section>';
+    if(f.no_aplicar) html+='<section class="card"><h2>A quién no se debe aplicar</h2><ul class="no-list">'+li(f.no_aplicar)+'</ul></section>';
+    if(f.cuando) html+='<section class="card"><h2>Cuándo y en qué casos</h2><ul>'+li(f.cuando)+'</ul><p class="muted" style="margin:10px 0 0">La decisión final de aplicar o no la toma el personal de salud.</p></section>';
     html+='<section class="card"><h2>Cuidados</h2><ul>'+li(f.cuidados)+'</ul></section>';
     html+='<section class="card alert"><h2>Si se activa una zona de la etiqueta</h2>'+
       '<p class="stop">ALTO: no lo use todavía.</p><ol>'+li(d.pasos_si_se_activa)+'</ol>'+
