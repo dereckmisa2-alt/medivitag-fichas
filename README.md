@@ -19,3 +19,7 @@ http://localhost:8000/?m=insulina-rapida (abrir el archivo con doble clic no car
 
 IMPORTANTE: el contenido es un BORRADOR. Debe revisarlo personal de salud antes de imprimir QR.
 Para quitar el aviso amarillo, borre el campo `estado_contenido` del JSON.
+
+Respaldo dentro de la página: index.html lleva una copia de fichas.json, así la ficha carga aunque
+falle la descarga del JSON (red lenta, lector de QR con navegador limitado o archivo abierto sin servidor).
+Después de editar fichas.json ejecute `python3 embed.py` para actualizar esa copia.
